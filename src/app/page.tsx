@@ -1,9 +1,10 @@
-// app/business/page.tsx (example path)
+// app/business/page.tsx
 import axios from "axios";
 import { BACKEND_API } from "../../api";
 import BusinessDetailsPage from "./page/BusinessDetailsPage";
+import { Suspense } from "react";
 
-// ✅ Fetch data on server and return metadata
+// ✅ Fetch metadata on server
 export async function generateMetadata({ searchParams }: any) {
   const categoryId = searchParams.id;
 
@@ -43,5 +44,9 @@ export async function generateMetadata({ searchParams }: any) {
 }
 
 export default function Page() {
-  return <BusinessDetailsPage />;
+  return (
+    <Suspense fallback={<div>Loading business details...</div>}>
+      <BusinessDetailsPage />
+    </Suspense>
+  );
 }
