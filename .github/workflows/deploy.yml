@@ -45,5 +45,5 @@ jobs:
             sudo docker stop sameep-vendor-businsess-landing || true
             sudo docker rm sameep-vendor-businsess-landing || true
             sudo docker image rm aperrasolutions/sameep-vendor-businsess-landing:latest || true
-            sudo docker run --name sameep-vendor-businsess-landing -d -p 3044:3000 \
+            sudo docker run --name sameep-vendor-businsess-landing -d -p 3051:3000 \
               aperrasolutions/sameep-vendor-businsess-landing:latest
